@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: 226 61 40; /* Deep Saffron */
+  --color-secondary: 0 119 182; /* Peacock Blue */
+  --color-accent: 121 22 127; /* Royal Purple */
+  --color-success: 10 143 71; /* Green */
+  --color-warning: 255 155 0; /* Amber */
+  --color-error: 214 40 40; /* Red */
+  --color-background: 250 250 252;
+  --color-foreground: 28 28 33;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold leading-tight;
+  }
+
+  /* Fun, rounded scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-3;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gradient-to-b from-primary to-accent rounded-full transition-colors hover:from-accent hover:to-primary;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-medium transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-offset-2 disabled:opacity-50 transform hover:scale-105 active:scale-95;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary to-accent text-white hover:from-accent hover:to-primary focus:ring-primary/50;
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-secondary to-primary text-white hover:from-primary hover:to-secondary focus:ring-secondary/50;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-gray-300 bg-transparent hover:border-primary hover:bg-gray-100 focus:ring-gray-500;
+  }
+  
+  .input {
+    @apply block w-full rounded-2xl border-2 border-gray-300 px-4 py-3 text-base placeholder-gray-400 shadow-sm transition-all duration-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/50 hover:border-primary/50;
+  }
+  
+  .card {
+    @apply rounded-2xl bg-white p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:scale-105 border-2 border-transparent hover:border-primary/20;
+  }
+
+  /* Fun animations */
+  .bounce-hover {
+    @apply transition-transform duration-300 hover:scale-110 hover:-translate-y-1;
+  }
+
+  .glow-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/20;
+  }
+}
+
+/* Chat message animations */
+.message-appear {
+  animation: messageAppear 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Gradient text for special headings */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+}
+
+/* Fun background patterns */
+.pattern-dots {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.pattern-waves {
+  background: linear-gradient(45deg, transparent 48%, currentColor 49%, currentColor 51%, transparent 52%);
+  background-size: 12px 12px;
+}
